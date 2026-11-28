@@ -1,0 +1,16 @@
+# Variables de desarrollo para el Worker (wrangler dev)
+# Copia este archivo a apps/api/.dev.vars y completa los valores.
+
+# Solo para desarrollo local: omite Cloudflare Access y usa este correo.
+DEV_AUTH_EMAIL=tu-correo@ejemplo.com
+
+# Clave maestra AES-GCM (32 bytes en base64). Genera con:
+#   openssl rand -base64 32
+ENCRYPTION_KEY=
+
+# Produccion (Cloudflare Access). En local puedes dejarlas vacias.
+ACCESS_TEAM_DOMAIN=
+ACCESS_AUD=
+
+# Origenes permitidos para CORS (separados por coma). Vacio = cualquiera (solo dev).
+ALLOWED_ORIGINS=

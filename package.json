@@ -1,0 +1,25 @@
+{
+  "name": "adminnistracion-servicios",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Panel para administrar cuentas de correo, plataformas y limites de uso (100% Cloudflare)",
+  "packageManager": "pnpm@9.15.4",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:api": "pnpm --filter @cuentas/api dev",
+    "dev:web": "pnpm --filter @cuentas/web dev",
+    "build": "pnpm --filter @cuentas/web build",
+    "deploy:api": "pnpm --filter @cuentas/api deploy",
+    "deploy:web": "pnpm --filter @cuentas/web deploy",
+    "db:migrate:local": "pnpm --filter @cuentas/api db:migrate:local",
+    "db:migrate:remote": "pnpm --filter @cuentas/api db:migrate:remote",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
