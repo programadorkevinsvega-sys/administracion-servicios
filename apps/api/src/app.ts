@@ -8,6 +8,7 @@ import { accountsRoutes } from './routes/accounts';
 import { platformsRoutes } from './routes/platforms';
 import { limitsRoutes } from './routes/limits';
 import { dashboardRoutes } from './routes/dashboard';
+import { projectsRoutes } from './routes/projects';
 import { systemRoutes } from './routes/system';
 
 export function createApp() {
@@ -50,6 +51,7 @@ export function createApp() {
   app.route('/api/accounts', accountsRoutes);
   app.route('/api/platforms', platformsRoutes);
   app.route('/api/limits', limitsRoutes);
+  app.route('/api/projects', projectsRoutes);
   app.route('/api/dashboard', dashboardRoutes);
 
   app.onError((err, c) => {

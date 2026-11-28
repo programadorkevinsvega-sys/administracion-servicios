@@ -75,6 +75,10 @@ Todos bajo `/api` exigen JWT de Cloudflare Access (o `DEV_AUTH_EMAIL` en local).
 | POST | `/api/platforms` | Crea plataforma |
 | PATCH | `/api/platforms/:id` | Actualiza plataforma |
 | DELETE | `/api/platforms/:id` | Elimina plataforma (no del sistema) |
+| GET | `/api/projects` | Lista proyectos (vinculos y notas) |
+| POST | `/api/projects` | Crea proyecto |
+| PATCH | `/api/projects/:id` | Actualiza proyecto y vinculos |
+| DELETE | `/api/projects/:id` | Elimina proyecto |
 | POST | `/api/limits` | Registra un limite (preset o duracion manual) |
 | GET | `/api/limits` | Historial (`?accountId=&platformId=&active=1`) |
 | POST | `/api/limits/:id/end` | Libera la cuenta antes de tiempo |
@@ -223,7 +227,7 @@ Protege el dominio de Pages con la misma aplicación de Access descrita abajo.
 - [x] Fase 1 — Migracion D1, CRUD de cuentas/plataformas, auth base, auditoria.
 - [x] Fase 2 — Motor de limites, cooldowns y dashboard con recomendaciones.
 - [x] Fase 3 — Hardening: rate limiting, cabeceras, CORS estricto y pruebas de auth.
-- [x] Fase 4 — Frontend MVP: dashboard, cuentas, plataformas, auditoría y ajustes.
+- [x] Fase 4 — Frontend MVP: dashboard, cuentas, plataformas, proyectos, auditoría y ajustes.
 - [ ] Fase 5 — Bilingue y productividad.
 - [ ] Fase 6 — Despliegue y CI/CD.
 - [ ] Fase 7 — Tests y observabilidad.

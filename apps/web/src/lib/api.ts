@@ -12,6 +12,9 @@ import type {
   Platform,
   PlatformPayload,
   PlatformsResponse,
+  Project,
+  ProjectsResponse,
+  ProjectPayload,
   User,
 } from './types';
 
@@ -83,6 +86,19 @@ export const api = {
     }),
   deletePlatform: (id: string) =>
     request<void>(`/platforms/${id}`, { method: 'DELETE' }),
+  projects: () => request<ProjectsResponse>('/projects'),
+  createProject: (payload: ProjectPayload) =>
+    request<{ project: Project }>('/projects', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  updateProject: (id: string, payload: Partial<ProjectPayload>) =>
+    request<{ project: Project }>(`/projects/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    }),
+  deleteProject: (id: string) =>
+    request<void>(`/projects/${id}`, { method: 'DELETE' }),
   createLimit: (payload: CreateLimitPayload) =>
     request<{ limit: Limit }>('/limits', {
       method: 'POST',

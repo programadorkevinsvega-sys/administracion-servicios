@@ -151,6 +151,8 @@ export interface ExportPayload {
   platforms: unknown[];
   registrations: unknown[];
   limits: unknown[];
+  projects: unknown[];
+  projectLinks: unknown[];
 }
 
 export interface AccountPayload {
@@ -187,7 +189,43 @@ export interface CreateLimitPayload {
   note?: string | null;
 }
 
+export interface ProjectLink {
+  id: string;
+  accountId: string;
+  platformId: string;
+  notes: string | null;
+  createdAt: string;
+}
+
+export interface Project {
+  id: string;
+  name: string;
+  status: string;
+  notes: string | null;
+  links: ProjectLink[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ProjectsResponse {
+  projects: Project[];
+}
+
+export interface ProjectLinkPayload {
+  accountId: string;
+  platformId: string;
+  notes?: string | null;
+}
+
+export interface ProjectPayload {
+  name: string;
+  status: string;
+  notes: string | null;
+  links: ProjectLinkPayload[];
+}
+
 export const PROVIDERS = ['gmail', 'hotmail', 'outlook', 'yahoo', 'other'] as const;
 export const ACCOUNT_STATUSES = ['active', 'disabled', 'burned'] as const;
 export const LIMIT_REASONS = ['usage', 'weekly', 'custom', 'error'] as const;
 export const PLATFORM_CATEGORIES = ['ai', 'ide', 'other'] as const;
+export const PROJECT_STATUSES = ['active', 'paused', 'done'] as const;
