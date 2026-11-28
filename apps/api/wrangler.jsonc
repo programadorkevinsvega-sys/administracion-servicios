@@ -14,7 +14,7 @@
     {
       "binding": "DB",
       "database_name": "cuentas-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "f1dec2f9-0157-492d-8dae-4d2e306a0503",
       "migrations_dir": "migrations"
     }
   ],
