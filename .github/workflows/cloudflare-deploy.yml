@@ -77,11 +77,18 @@ jobs:
           api="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/cuentas-web"
           current="$(curl -sS "$api" -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}")"
           body="$(printf '%s' "$current" | jq -c --arg origin "$API_ORIGIN" \
-            '{deployment_configs: {production: ((.result.deployment_configs.production // {}) | .env_vars = ((.env_vars // {}) + {API_ORIGIN: {value: $origin}}))}}')"
-          curl -sS -X PATCH "$api" \
+            '{deployment_configs: {
+               production: ((.result.deployment_configs.production // {}) | .env_vars = ((.env_vars // {}) + {API_ORIGIN: {value: $origin}})),
+               preview: (.result.deployment_configs.preview // {})
+             }}')"
+          response="$(curl -sS -X PATCH "$api" \
             -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
             -H "Content-Type: application/json" \
-            --data "$body"
+            --data "$body")"
+          printf '%s\n' "$response" | jq -e '.success == true' >/dev/null || {
+            printf '%s\n' "$response"
+            exit 1
+          }
 
       - name: Deploy web to Pages
         run: pnpm --filter @cuentas/web run deploy
