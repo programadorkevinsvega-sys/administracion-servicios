@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "deploy": "wrangler pages deploy dist --project-name cuentas-web",
+    "deploy": "wrangler pages deploy dist --project-name cuentas-web --branch main",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
