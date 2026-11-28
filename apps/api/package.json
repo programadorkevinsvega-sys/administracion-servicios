@@ -1,0 +1,24 @@
+{
+  "name": "@cuentas/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply cuentas-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply cuentas-db --remote",
+    "db:reset:local": "rm -rf .wrangler/state && wrangler d1 migrations apply cuentas-db --local",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hono": "^4.6.14",
+    "jose": "^5.9.6",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261127.1",
+    "typescript": "^5.7.2",
+    "wrangler": "^4.0.0"
+  }
+}
