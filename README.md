@@ -44,9 +44,19 @@ pnpm dev:api
 
 El Worker en local usa `DEV_AUTH_EMAIL` y omite Cloudflare Access.
 
+### Frontend local
+
+```bash
+pnpm dev:web
+# http://127.0.0.1:5173
+```
+
+Vite hace proxy de `/api/*` a `http://127.0.0.1:8787`, así que el frontend habla con
+el Worker local sin CORS. Levanta el Worker (`pnpm dev:api`) en otra terminal.
+
 ---
 
-## Endpoints (Fase 1)
+## Endpoints
 
 Todos bajo `/api` exigen JWT de Cloudflare Access (o `DEV_AUTH_EMAIL` en local).
 
@@ -156,12 +166,27 @@ wrangler secret put ENCRYPTION_KEY
 #    ACCESS_AUD         = <Application Audience Tag>
 #    ALLOWED_ORIGINS    = https://tu-panel.pages.dev
 
-# 5. Desplegar
+# 5. Desplegar el Worker
 pnpm deploy:api
 ```
 
-El frontend (Fase 4) se desplegara en Pages con una Pages Function que hace proxy de
-`/api/*` al Worker, manteniendo el mismo origen y la cookie de Access.
+### Frontend (Pages)
+
+El frontend se despliega en Pages con una Pages Function que hace proxy de `/api/*`
+al Worker, manteniendo el mismo origen y la cookie de Access.
+
+```bash
+# 1. Build del SPA
+pnpm build
+
+# 2. Variable de entorno del proyecto Pages (Settings → Environment variables)
+#    API_ORIGIN = https://cuentas-api.<tu-subdominio>.workers.dev
+
+# 3. Desplegar
+pnpm deploy:web
+```
+
+Protege el dominio de Pages con la misma aplicación de Access descrita abajo.
 
 ### Cloudflare Access
 
@@ -198,10 +223,9 @@ El frontend (Fase 4) se desplegara en Pages con una Pages Function que hace prox
 - [x] Fase 1 — Migracion D1, CRUD de cuentas/plataformas, auth base, auditoria.
 - [x] Fase 2 — Motor de limites, cooldowns y dashboard con recomendaciones.
 - [x] Fase 3 — Hardening: rate limiting, cabeceras, CORS estricto y pruebas de auth.
-- [ ] Fase 4 — Frontend (Pages).
+- [x] Fase 4 — Frontend MVP: dashboard, cuentas, plataformas, auditoría y ajustes.
 - [ ] Fase 5 — Bilingue y productividad.
 - [ ] Fase 6 — Despliegue y CI/CD.
 - [ ] Fase 7 — Tests y observabilidad.
 
 Ver [`ROADMAP.md`](./ROADMAP.md) para el detalle de cada fase.
-# administracion-servicios
