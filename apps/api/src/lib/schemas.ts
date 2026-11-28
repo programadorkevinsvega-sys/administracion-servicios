@@ -72,6 +72,7 @@ export const createLimitSchema = z.object({
   accountId: z.string().min(1),
   platformId: z.string().min(1),
   reason: z.enum(limitReasonValues).default('usage'),
-  durationMinutes: z.number().int().min(1).max(43200).optional(),
+  durationMinutes: z.number().int().min(1).max(525600).optional(),
+  resetsAt: z.string().datetime().optional(),
   note: z.string().trim().max(500).nullish(),
 });
