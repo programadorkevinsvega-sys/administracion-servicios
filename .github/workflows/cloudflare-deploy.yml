@@ -55,7 +55,7 @@ jobs:
           [ -n "${ACCESS_TEAM_DOMAIN:-}" ] && args+=(--var "ACCESS_TEAM_DOMAIN:${ACCESS_TEAM_DOMAIN}")
           [ -n "${ACCESS_AUD:-}" ] && args+=(--var "ACCESS_AUD:${ACCESS_AUD}")
           [ -n "${ALLOWED_ORIGINS:-}" ] && args+=(--var "ALLOWED_ORIGINS:${ALLOWED_ORIGINS}")
-          pnpm --filter @cuentas/api run deploy -- "${args[@]}"
+          pnpm --filter @cuentas/api exec wrangler deploy "${args[@]}"
 
       - name: Set Worker secret
         env:
