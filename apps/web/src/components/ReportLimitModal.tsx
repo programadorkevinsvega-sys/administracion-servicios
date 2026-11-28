@@ -41,7 +41,9 @@ export function ReportLimitModal({
     return firstRegistered?.platformId ?? platforms.find((p) => p.active)?.id ?? '';
   });
   const [reason, setReason] = useState('usage');
+  const [mode, setMode] = useState<'minutes' | 'days' | 'months' | 'exact'>('minutes');
   const [duration, setDuration] = useState('');
+  const [exactAt, setExactAt] = useState('');
   const [note, setNote] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -79,12 +81,27 @@ export function ReportLimitModal({
     };
 
     if (reason === 'custom') {
-      const minutes = Number(duration);
-      if (!Number.isFinite(minutes) || minutes < 1 || minutes > 43200) {
-        setError(t('invalidDuration'));
-        return;
+      if (mode === 'exact') {
+        const exact = new Date(exactAt);
+        if (!exactAt || Number.isNaN(exact.getTime()) || exact.getTime() <= Date.now()) {
+          setError(t('invalidExactDate'));
+          return;
+        }
+        payload.resetsAt = exact.toISOString();
+      } else {
+        const value = Number(duration);
+        const max = mode === 'days' ? 365 : mode === 'months' ? 12 : 525600;
+        if (!Number.isFinite(value) || value < 1 || value > max) {
+          setError(t('invalidDuration'));
+          return;
+        }
+        payload.durationMinutes =
+          mode === 'days'
+            ? Math.trunc(value) * 1440
+            : mode === 'months'
+              ? Math.trunc(value) * 43200
+              : Math.trunc(value);
       }
-      payload.durationMinutes = Math.trunc(minutes);
     }
 
     setSaving(true);
@@ -192,18 +209,58 @@ export function ReportLimitModal({
           </label>
 
           {reason === 'custom' ? (
-            <label className="space-y-1">
-              <span className="label">{t('fieldDuration')}</span>
-              <input
-                className="input"
-                type="number"
-                min={1}
-                max={43200}
-                value={duration}
-                onChange={(event) => setDuration(event.target.value)}
-                placeholder={String(presetMinutes)}
-              />
-            </label>
+            <>
+              <label className="space-y-1">
+                <span className="label">{t('fieldLimitMode')}</span>
+                <select
+                  className="input"
+                  value={mode}
+                  onChange={(event) =>
+                    setMode(
+                      event.target.value as 'minutes' | 'days' | 'months' | 'exact',
+                    )
+                  }
+                >
+                  <option value="minutes">{t('modeMinutes')}</option>
+                  <option value="days">{t('modeDays')}</option>
+                  <option value="months">{t('modeMonths')}</option>
+                  <option value="exact">{t('modeExact')}</option>
+                </select>
+              </label>
+
+              {mode === 'exact' ? (
+                <label className="space-y-1">
+                  <span className="label">{t('fieldExactAt')}</span>
+                  <input
+                    className="input"
+                    type="datetime-local"
+                    value={exactAt}
+                    onChange={(event) => setExactAt(event.target.value)}
+                  />
+                </label>
+              ) : (
+                <label className="space-y-1">
+                  <span className="label">
+                    {mode === 'days'
+                      ? t('fieldDurationDays')
+                      : mode === 'months'
+                        ? t('fieldDurationMonths')
+                        : t('fieldDuration')}
+                  </span>
+                  <input
+                    className="input"
+                    type="number"
+                    min={1}
+                    max={mode === 'days' ? 365 : mode === 'months' ? 12 : 525600}
+                    value={duration}
+                    onChange={(event) => setDuration(event.target.value)}
+                    placeholder={
+                      mode === 'days' || mode === 'months' ? '1' : String(presetMinutes)
+                    }
+                  />
+                </label>
+              )}
+            </>
           ) : (
             <p className="text-xs text-slate-500">
               {t('durationHint', {

@@ -183,6 +183,7 @@ export interface CreateLimitPayload {
   platformId: string;
   reason: string;
   durationMinutes?: number;
+  resetsAt?: string;
   note?: string | null;
 }
 

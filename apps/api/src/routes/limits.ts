@@ -40,7 +40,16 @@ limitsRoutes.post('/', async (c) => {
       : platform.default_cooldown_minutes);
 
   const startedAt = nowIso();
-  const resetsAt = addMinutesIso(startedAt, minutes);
+  const resetsAt = data.resetsAt ?? addMinutesIso(startedAt, minutes);
+  const resetMs = Date.parse(resetsAt);
+
+  if (!Number.isFinite(resetMs) || resetMs <= Date.parse(startedAt)) {
+    return c.json({ error: 'invalid_resets_at' }, 400);
+  }
+
+  const effectiveMinutes = data.resetsAt
+    ? Math.round((resetMs - Date.parse(startedAt)) / 60_000)
+    : minutes;
 
   await closeActiveLimits(db, data.accountId, data.platformId, startedAt);
 
@@ -65,7 +74,7 @@ limitsRoutes.post('/', async (c) => {
       accountId: data.accountId,
       platformId: data.platformId,
       reason: data.reason,
-      durationMinutes: minutes,
+      durationMinutes: effectiveMinutes,
       resetsAt,
     },
   });
