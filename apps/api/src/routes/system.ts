@@ -53,7 +53,8 @@ systemRoutes.get('/audit', async (c) => {
 systemRoutes.get('/export', async (c) => {
   const db = c.env.DB;
 
-  const [accounts, platforms, registrations, limits] = await Promise.all([
+  const [accounts, platforms, registrations, limits, projects, projectLinks] =
+    await Promise.all([
     db
       .prepare(
         `SELECT id, email, provider, label, notes, recovery_phone, recovery_email,
@@ -64,6 +65,8 @@ systemRoutes.get('/export', async (c) => {
     db.prepare('SELECT * FROM platforms ORDER BY key ASC').all(),
     db.prepare('SELECT * FROM registrations ORDER BY created_at ASC').all(),
     db.prepare('SELECT * FROM limit_events ORDER BY created_at ASC').all(),
+    db.prepare('SELECT * FROM projects ORDER BY name ASC').all(),
+    db.prepare('SELECT * FROM project_links ORDER BY created_at ASC').all(),
   ]);
 
   return c.json({
@@ -73,5 +76,7 @@ systemRoutes.get('/export', async (c) => {
     platforms: platforms.results ?? [],
     registrations: registrations.results ?? [],
     limits: limits.results ?? [],
+    projects: projects.results ?? [],
+    projectLinks: projectLinks.results ?? [],
   });
 });

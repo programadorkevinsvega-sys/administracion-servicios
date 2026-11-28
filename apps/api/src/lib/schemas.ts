@@ -76,3 +76,28 @@ export const createLimitSchema = z.object({
   resetsAt: z.string().datetime().optional(),
   note: z.string().trim().max(500).nullish(),
 });
+
+export const projectStatusValues = ['active', 'paused', 'done'] as const;
+
+const projectLinkSchema = z.object({
+  accountId: z.string().min(1),
+  platformId: z.string().min(1),
+  notes: z.string().trim().max(2000).nullish(),
+});
+
+const projectNameSchema = z.string().trim().min(1).max(120);
+const projectNotesSchema = z.string().max(20000);
+
+export const createProjectSchema = z.object({
+  name: projectNameSchema,
+  status: z.enum(projectStatusValues).default('active'),
+  notes: projectNotesSchema.nullish(),
+  links: z.array(projectLinkSchema).max(100).default([]),
+});
+
+export const updateProjectSchema = z.object({
+  name: projectNameSchema.optional(),
+  status: z.enum(projectStatusValues).optional(),
+  notes: projectNotesSchema.nullish(),
+  links: z.array(projectLinkSchema).max(100).optional(),
+});

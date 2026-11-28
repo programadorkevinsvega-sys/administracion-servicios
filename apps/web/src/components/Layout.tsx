@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import {
+  FolderKanban,
   Languages,
   Layers,
   LayoutDashboard,
@@ -26,6 +27,7 @@ const navItems: NavItem[] = [
   { to: '/', labelKey: 'navDashboard', icon: LayoutDashboard },
   { to: '/accounts', labelKey: 'navAccounts', icon: Users },
   { to: '/platforms', labelKey: 'navPlatforms', icon: Layers },
+  { to: '/projects', labelKey: 'navProjects', icon: FolderKanban },
   { to: '/audit', labelKey: 'navAudit', icon: ScrollText },
   { to: '/settings', labelKey: 'navSettings', icon: SettingsIcon },
 ];

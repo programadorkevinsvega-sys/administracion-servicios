@@ -267,7 +267,7 @@ No se avanza a la siguiente sin cumplir el DoD de la anterior.
 **Objetivo:** interfaz usable y rápida para el día a día.
 
 **Entregables**
-- [x] Layout responsive con navegación: Dashboard, Cuentas, Plataformas, Auditoría, Ajustes.
+- [x] Layout responsive con navegación: Dashboard, Cuentas, Plataformas, Proyectos, Auditoría, Ajustes.
 - [x] **Dashboard**:
   - tarjetas de resumen.
   - “Mejor cuenta ahora” por plataforma.
@@ -279,6 +279,7 @@ No se avanza a la siguiente sin cumplir el DoD de la anterior.
   - selección de plataformas.
   - detalle de cuenta: revelar contraseña, historial, registrar/terminar límite, eliminar.
 - [x] **Plataformas**: editar presets y crear plataformas personalizadas.
+- [x] **Proyectos**: vínculos plataforma + correo, estado y campo grande de notas (md/work/txt).
 - [x] **Auditoría**: tabla de eventos.
 - [x] **Ajustes**: idioma, export JSON, información de seguridad.
 - [x] Modal “Registrar límite” reutilizable (cuenta, plataforma, motivo, duración, nota).
