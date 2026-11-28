@@ -44,10 +44,10 @@ jobs:
         run: pnpm --filter @cuentas/api db:migrate:remote
 
       - name: Deploy API Worker
-        run: pnpm --filter @cuentas/api deploy
+        run: pnpm --filter @cuentas/api run deploy
 
       - name: Ensure Pages project
         run: pnpm --filter @cuentas/web exec wrangler pages project create cuentas-web --production-branch main || true
 
       - name: Deploy web to Pages
-        run: pnpm --filter @cuentas/web deploy
+        run: pnpm --filter @cuentas/web run deploy
